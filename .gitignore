@@ -1,0 +1,6 @@
+node_modules/
+playwright-report/
+playwright-report-lab7/
+test-results/
+test-results-lab7/
+.auth/

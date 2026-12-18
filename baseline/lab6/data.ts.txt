@@ -1,0 +1,15 @@
+import { expect, type Page } from '@playwright/test';
+export const USERS = {
+  standard: 'standard_user', locked: 'locked_out_user',
+  slow: 'performance_glitch_user', password: 'secret_sauce',
+};
+export async function login(page: Page, user = USERS.standard) {
+  await page.goto('/');
+  await page.getByPlaceholder('Username').fill(user);
+  await page.getByPlaceholder('Password').fill(USERS.password);
+  await page.getByRole('button', { name: 'Login' }).click();
+}
+export async function catalog(page: Page) {
+  await login(page);
+  await expect(page).toHaveURL(/inventory\.html/);
+}

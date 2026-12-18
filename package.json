@@ -1,0 +1,20 @@
+{
+  "name": "qa-automation-lab8",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:stable": "playwright test --workers=4 --repeat-each=5",
+    "test:lab7": "playwright test -c playwright.lab7.config.ts",
+    "test:lab7:stable": "playwright test -c playwright.lab7.config.ts --workers=4 --repeat-each=5",
+    "report": "playwright show-report",
+    "measure": "node scripts/measure.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@faker-js/faker": "9.9.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

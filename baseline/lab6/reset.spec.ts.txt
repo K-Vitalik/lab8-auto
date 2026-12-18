@@ -1,0 +1,26 @@
+import { test, expect, type Page } from '@playwright/test';
+import { catalog } from './data';
+async function reset(page: Page) {
+  await page.getByRole('button', { name: 'Open Menu' }).click();
+  await page.getByTestId('reset-sidebar-link').click();
+  await page.getByRole('button', { name: 'Close Menu' }).click();
+}
+test.beforeEach(async ({ page }) => { await catalog(page); });
+test('Reset clears cart and badge', async ({ page }) => {
+  await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+  await page.getByTestId('add-to-cart-sauce-labs-bike-light').click();
+  await expect(page.getByTestId('shopping-cart-badge')).toHaveText('2');
+  await reset(page);
+  await expect(page.getByTestId('shopping-cart-badge')).toHaveCount(0);
+  await page.getByTestId('shopping-cart-link').click();
+  await expect(page).toHaveURL(/cart\.html/);
+  await expect(page.getByTestId('inventory-item')).toHaveCount(0);
+});
+test('Reset restores product buttons', async ({ page }) => {
+  await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+  await page.getByTestId('add-to-cart-sauce-labs-bike-light').click();
+  await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(2);
+  await reset(page);
+  await expect(page.getByRole('button', { name: 'Add to cart' })).toHaveCount(6);
+  await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(0);
+});

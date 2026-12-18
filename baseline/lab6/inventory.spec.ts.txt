@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test';
+import { catalog } from './data';
+test.beforeEach(async ({ page }) => { await catalog(page); });
+test('Six products', async ({ page }) => {
+  await expect(page.getByTestId('inventory-item')).toHaveCount(6);
+});
+test('Price ascending', async ({ page }) => {
+  await page.getByTestId('product-sort-container').selectOption('lohi');
+  const prices = page.getByTestId('inventory-item-price');
+  await expect(prices).toHaveCount(6);
+  await expect.poll(async () => {
+    const values = (await prices.allTextContents()).map(x => Number(x.replace('$', '')));
+    return values.every((v, i) => i === 0 || values[i-1] <= v);
+  }).toBe(true);
+});
+test('Add product', async ({ page }) => {
+  const badge = page.getByTestId('shopping-cart-badge');
+  await expect(badge).toHaveCount(0);
+  await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+  await expect(badge).toHaveText('1');
+});
+test('Remove product', async ({ page }) => {
+  await page.getByTestId('add-to-cart-sauce-labs-bike-light').click();
+  await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
+  await page.getByTestId('remove-sauce-labs-bike-light').click();
+  await expect(page.getByTestId('shopping-cart-badge')).toHaveCount(0);
+});

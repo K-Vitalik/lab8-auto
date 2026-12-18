@@ -1,0 +1,19 @@
+import { test, expect } from '@playwright/test';
+import { USERS } from './data';
+for (const mode of ['pause1000', 'auto', 'pause5000']) {
+  test(mode, async ({ page }) => {
+    await page.goto('/');
+    await page.getByPlaceholder('Username').fill(USERS.slow);
+    await page.getByPlaceholder('Password').fill(USERS.password);
+    // Start the click concurrently so the pause measures the pending transition.
+    const click = page.getByRole('button', { name: 'Login' }).click();
+    try {
+      if (mode === 'auto') {
+        await expect(page).toHaveURL(/inventory/);
+      } else {
+        await page.waitForTimeout(mode === 'pause1000' ? 1000 : 5000);
+        expect(await page.getByTestId('title').allTextContents()).toEqual(['Products']);
+      }
+    } finally { await click; }
+  });
+}

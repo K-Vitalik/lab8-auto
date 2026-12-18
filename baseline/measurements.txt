@@ -1,0 +1,11 @@
+┌─────────┬─────────────────────────────┬─────────────┬────────────┬────────────┬───────────┐
+│ (index) │ selector                    │ before spec │ before all │ after spec │ after all │
+├─────────┼─────────────────────────────┼─────────────┼────────────┼────────────┼───────────┤
+│ 0       │ 'Username (placeholder)'    │ 1           │ 2          │ 0          │ 1         │
+│ 1       │ 'Inventory cards (CSS)'     │ 0           │ 0          │ 0          │ 1         │
+│ 2       │ 'Inventory items (test id)' │ 3           │ 3          │ 0          │ 0         │
+│ 3       │ 'Equivalent item selectors' │ 3           │ 3          │ 0          │ 1         │
+│ 4       │ 'Cart item selector (CSS)'  │ 0           │ 0          │ 0          │ 1         │
+└─────────┴─────────────────────────────┴─────────────┴────────────┴────────────┴───────────┘
+Raw locator calls in active specs: 0
+expect() calls in page/component objects: 0
